@@ -1,0 +1,9 @@
+# Dont list directory content and dont allow weird media type stuff.
+Options -Indexes -MultiViews
+
+# Enable rewriting/redirecting requests
+RewriteEngine On
+# Rewrite root requests to index.php.
+RewriteRule ^$ app/public/index.php [END]
+# Keep the requested path and query string for page and asset requests.
+RewriteRule ^(.+)$ app/public/$1 [END]

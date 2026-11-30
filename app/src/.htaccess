@@ -1,0 +1,2 @@
+# Block web access to this directory.
+Require all denied

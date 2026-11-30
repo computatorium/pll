@@ -1,0 +1,11 @@
+# Dont list directory content and dont allow weird media type stuff.
+Options -Indexes -MultiViews
+
+# Enable rewriting/redirecting requests
+RewriteEngine On
+# Dont rewrite requests for public pages and assets.
+RewriteRule ^public(?:/|$) - [END]
+# Rewrite root requests to the public index.php.
+RewriteRule ^$ public/index.php [END]
+# Keep the requested path and query string for page and asset requests
+RewriteRule ^(.+)$ public/$1 [END]
